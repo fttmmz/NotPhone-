@@ -13,8 +13,12 @@ import com.example.notphone.R;
 
 public abstract class BaseActivity extends AppCompatActivity {
     protected final String TAG = getClass().getSimpleName();
-
-    @Override protected void onCreate(Bundle b) { super.onCreate(b); Log.d(TAG, "onCreate"); }
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        setTheme(Look.themeRes(this));   // must come BEFORE super.onCreate
+        super.onCreate(savedInstanceState);
+        Log.d(TAG, "onCreate");
+    }
     @Override protected void onStart()   { super.onStart();   Log.d(TAG, "onStart"); }
     @Override protected void onResume()  { super.onResume();  Log.d(TAG, "onResume"); }
     @Override protected void onPause()   { super.onPause();   Log.d(TAG, "onPause"); }
