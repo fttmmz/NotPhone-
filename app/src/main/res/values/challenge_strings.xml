@@ -1,0 +1,57 @@
+<resources>
+  <string name="challenge_hub_title">TIME • Challenges</string>
+  <string name="challenge_hub_clock">Clock and alarm</string>
+  <string name="challenge_hub_roulette">Task roulette</string>
+  <string name="challenge_hub_proof">Photo proof</string>
+  <string name="challenge_hub_guilt">Overdue task dialog (demo)</string>
+  <string name="challenge_hub_achievements">Achievements</string>
+  <string name="challenge_hub_credits">Credits</string>
+  <string name="challenge_clock_title">Clock</string>
+  <string name="challenge_clock_alarm">Start alarm challenge</string>
+  <string name="challenge_alarm_title">Alarm challenge</string>
+  <string name="challenge_alarm_hint">Shake your phone three times or solve the riddle.</string>
+  <string name="challenge_riddle">What has hands but cannot clap?</string>
+  <string name="challenge_answer">Your answer</string>
+  <string name="challenge_answer_submit">Submit answer</string>
+  <string name="challenge_riddle_search">Search for a hint</string>
+  <string name="challenge_snooze">Snooze</string>
+  <string name="challenge_alarm_done">Alarm dismissed. You survived!</string>
+  <string name="challenge_wrong">Not quite. Try again.</string>
+  <string name="challenge_offline">No internet connection or search app available.</string>
+  <string name="challenge_shake_count">Shakes: %1$d / 3</string>
+  <string name="challenge_no_sensor">No accelerometer. Use the riddle instead.</string>
+  <string name="challenge_snoozed">Snoozed for this challenge.</string>
+  <string name="challenge_alarm_win">Alarm defeated</string>
+  <string name="challenge_roulette_title">Task roulette</string>
+  <string name="challenge_roulette_value">Choose a task</string>
+  <string name="challenge_spin">Spin</string>
+  <string name="challenge_roulette_accept">Accept task</string>
+  <string name="challenge_roulette_empty">No pending tasks.</string>
+  <string name="challenge_roulette_demo">Demo tasks (CHOICE not connected yet)</string>
+  <string name="challenge_roulette_win">Decision made</string>
+  <string name="challenge_proof_title">Photo proof</string>
+  <string name="challenge_proof_hint">Take a photo to prove your task is done.</string>
+  <string name="challenge_photo">Photo preview</string>
+  <string name="challenge_take_photo">Take photo</string>
+  <string name="challenge_proof_accept">Use photo</string>
+  <string name="challenge_proof_skip">Skip (Safe mode)</string>
+  <string name="challenge_no_camera">Camera not available.</string>
+  <string name="challenge_photo_error">Could not save photo.</string>
+  <string name="challenge_photo_win">Proof captured</string>
+  <string name="challenge_guilt_title">Finally!</string>
+  <string name="challenge_guilt_message">That task was overdue. Your future self is relieved.</string>
+  <string name="challenge_guilt_safe">Overdue task completed.</string>
+  <string name="challenge_achievement_first">First task completed</string>
+  <string name="challenge_achievement_notice">Achievement unlocked</string>
+  <string name="challenge_achievement_empty">No achievements yet.</string>
+  <string name="challenge_achievement_detail">Unlocked: %1$s</string>
+  <string name="challenge_credits_title">NotPhone credits</string>
+  <string name="challenge_credits_team">Member A: System\nMember B: Memory and Choice\nMember C: Time and Challenges</string>
+  <string name="challenge_logout">Logout (keep data)</string>
+  <string name="challenge_open">Clock &amp; challenges</string>
+  <string-array name="challenge_demo_tasks">
+    <item>Study Java</item>
+    <item>Review notes</item>
+    <item>Prepare project slides</item>
+  </string-array>
+</resources>

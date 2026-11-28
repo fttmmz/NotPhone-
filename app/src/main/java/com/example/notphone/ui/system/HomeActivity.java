@@ -108,10 +108,15 @@ public class HomeActivity extends BaseActivity {
         applyMood();
     }
 
+    // Temporary integration bridge until all group modules are present.
+    private Class<?> findNotPhoneActivity(String name) {
+        try { return Class.forName(name); } catch (ClassNotFoundException e) { return null; }
+    }
+
     private void buildAppList() {
-        apps.add(new AppEntry(getString(R.string.system_app_memory), android.R.drawable.ic_menu_edit, NotesActivity.class));
-        apps.add(new AppEntry(getString(R.string.system_app_choice), android.R.drawable.ic_menu_agenda, TaskListActivity.class));
-        apps.add(new AppEntry(getString(R.string.system_app_time), android.R.drawable.ic_menu_my_calendar, CalendarActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_memory), android.R.drawable.ic_menu_edit, findNotPhoneActivity("com.example.notphone.ui.memory.NotesActivity")));
+        apps.add(new AppEntry(getString(R.string.system_app_choice), android.R.drawable.ic_menu_agenda, findNotPhoneActivity("com.example.notphone.ui.choice.TaskListActivity")));
+        apps.add(new AppEntry(getString(R.string.system_app_time), android.R.drawable.ic_menu_my_calendar, findNotPhoneActivity("com.example.notphone.ui.time.CalendarActivity")));
     }
 
     private void setUpGrid() {
@@ -170,7 +175,7 @@ public class HomeActivity extends BaseActivity {
         if (app.target == null) {
             Toast.makeText(this, R.string.system_coming_soon, Toast.LENGTH_SHORT).show();
         } else {
-            GlitchManager.startActivity(this, new Intent(this, HiddenActivity.class));
+            try { GlitchManager.startActivity(this, new Intent(this, app.target)); } catch (ActivityNotFoundException e) { Toast.makeText(this, R.string.system_coming_soon, Toast.LENGTH_SHORT).show(); }
         }
     }
 
