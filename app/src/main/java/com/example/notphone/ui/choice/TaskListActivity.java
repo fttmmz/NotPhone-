@@ -2,6 +2,9 @@ package com.example.notphone.ui.choice;
 
 import android.content.Intent;
 import android.os.Bundle;
+import com.example.notphone.logic.Keys;
+import com.example.notphone.ui.challenge.ProofActivity;
+import com.example.notphone.ui.challenge.GuiltDialogFragment;
 import android.widget.ListView;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
@@ -16,19 +19,36 @@ public class TaskListActivity extends BaseActivity {
     private NotPhoneRepository repository;
     private ChoiceAdapter adapter;
     private TextView summary;
+    private long pendingTaskId = -1;
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); setContentView(R.layout.activity_choices);
         SafeArea.apply(findViewById(R.id.choice_root));
+        if (state != null) pendingTaskId = state.getLong("pendingTaskId", -1);
         repository = new NotPhoneRepository(this); summary = findViewById(R.id.choice_summary);
         findViewById(R.id.choice_add).setOnClickListener(v -> startActivity(new Intent(this, ChoiceEditorActivity.class)));
         ListView list = findViewById(R.id.choice_list);
         adapter = new ChoiceAdapter(this, repository.getChoices(), new ChoiceAdapter.Actions() {
             @Override public void postpone(ChoiceEntity item) { ChoicePostponer.postpone(TaskListActivity.this, repository, item); refresh(); }
             @Override public void toggleDone(ChoiceEntity item) {
-                item.completed = !item.completed; if (item.completed) item.postponedUntil = 0;
-                repository.saveChoice(item);
-                if (item.completed) AchievementManager.onTaskCompleted(TaskListActivity.this);
-                refresh();
+                if (item.completed) {
+                    item.completed = false;
+                    repository.saveChoice(item);
+                    refresh();
+                } else {
+                    refresh();
+                    new AlertDialog.Builder(TaskListActivity.this)
+                        .setTitle("Actually finished?")
+                        .setMessage("NotPhone wants proof.")
+                        .setPositiveButton("Photo proof", (d,w) -> {
+                            pendingTaskId = item.id;
+                            startActivityForResult(
+                                new Intent(TaskListActivity.this, ProofActivity.class),
+                                Keys.REQ_PROOF);
+                        })
+                        .setNeutralButton("Complete normally", (d,w) -> completeTask(item))
+                        .setNegativeButton("Cancel", null)
+                        .show();
+                }
             }
         });
         list.setAdapter(adapter);
@@ -42,4 +62,49 @@ public class TaskListActivity extends BaseActivity {
         summary.setText(adapter.getCount() + " choices  •  " + repository.countPostponedChoices() + " postponements");
     }
     @Override protected void onResume() { super.onResume(); if (repository != null) refresh(); }
+
+    private void completeTask(ChoiceEntity item) {
+        boolean overdue = item.postponedUntil > 0
+            && item.postponedUntil < System.currentTimeMillis();
+
+        item.completed = true;
+        item.postponedUntil = 0;
+        repository.saveChoice(item);
+        AchievementManager.onTaskCompleted(this);
+        refresh();
+
+        if (overdue) {
+            new GuiltDialogFragment().show(
+                getSupportFragmentManager(), "overdue_guilt");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != Keys.REQ_PROOF) return;
+
+        if (result == RESULT_OK && data != null) {
+            for (ChoiceEntity item : repository.getChoices()) {
+                if (item.id == pendingTaskId && !item.completed) {
+                    String file = data.getStringExtra(ProofActivity.RESULT_FILE);
+                    if (file != null) {
+                        getSharedPreferences("notphone_task_proofs", MODE_PRIVATE)
+                            .edit().putString(String.valueOf(item.id), file).apply();
+                    }
+                    completeTask(item);
+                    break;
+                }
+            }
+        }
+        pendingTaskId = -1;
+        refresh();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        state.putLong("pendingTaskId", pendingTaskId);
+        super.onSaveInstanceState(state);
+    }
+
 }

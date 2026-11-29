@@ -3,7 +3,7 @@
   <string name="challenge_hub_clock">Clock and alarm</string>
   <string name="challenge_hub_roulette">Task roulette</string>
   <string name="challenge_hub_proof">Photo proof</string>
-  <string name="challenge_hub_guilt">Overdue task dialog (demo)</string>
+  <string name="challenge_hub_guilt">Overdue task dialog (preview)</string>
   <string name="challenge_hub_achievements">Achievements</string>
   <string name="challenge_hub_credits">Credits</string>
   <string name="challenge_clock_title">Clock</string>
@@ -46,7 +46,7 @@
   <string name="challenge_achievement_empty">No achievements yet.</string>
   <string name="challenge_achievement_detail">Unlocked: %1$s</string>
   <string name="challenge_credits_title">NotPhone credits</string>
-  <string name="challenge_credits_team">Member A: System\nMember B: Memory and Choice\nMember C: Time and Challenges</string>
+  <string name="challenge_credits_team">Developed by:\n\nFatma Ibrahim Khammas\n\nFatima Zayed Othman\n\nMaitha Masood Alzarooni</string>
   <string name="challenge_logout">Logout (keep data)</string>
   <string name="challenge_open">Clock &amp; challenges</string>
   <string-array name="challenge_demo_tasks">
