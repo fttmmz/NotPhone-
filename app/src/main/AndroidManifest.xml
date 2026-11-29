@@ -38,6 +38,17 @@
                 <data android:scheme="notphone" android:host="hidden" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.memory.NotesActivity" android:exported="false" />
+<activity android:name=".ui.memory.MemoryEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+<activity android:name=".ui.memory.MemoryShareReceiverActivity" android:exported="true" android:label="Save to NotPhone Memory">
+    <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+    </intent-filter>
+</activity>
+<activity android:name=".ui.choice.TaskListActivity" android:exported="false" />
+<activity android:name=".ui.choice.ChoiceEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
