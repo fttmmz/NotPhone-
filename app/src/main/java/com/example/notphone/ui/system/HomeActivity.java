@@ -47,6 +47,9 @@ import com.example.notphone.logic.NotificationHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Calendar;
+import com.example.notphone.data.TimeEntity;
+import com.example.notphone.data.NotPhoneRepository;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
@@ -247,6 +250,7 @@ public class HomeActivity extends BaseActivity {
         super.onResume();
         tvMood.setText(getString(R.string.system_mood_label, MoodManager.getName(this)));
         applyMood();
+        refreshWeeklyEvents();
         scheduleNag();
     }
     @Override
@@ -447,4 +451,50 @@ public class HomeActivity extends BaseActivity {
         super.onPause();
         handler.removeCallbacks(nagRunnable);   // stop the timer when Home is not visible
     }
+
+    private void refreshWeeklyEvents() {
+        TextView value = findViewById(R.id.tickerValue);
+        TextView next = findViewById(R.id.tickerNext);
+
+        if (value == null || next == null) return;
+
+        long now = System.currentTimeMillis();
+
+        Calendar end = Calendar.getInstance();
+        end.set(Calendar.HOUR_OF_DAY, 0);
+        end.set(Calendar.MINUTE, 0);
+        end.set(Calendar.SECOND, 0);
+        end.set(Calendar.MILLISECOND, 0);
+
+        int days = (Calendar.MONDAY -
+            end.get(Calendar.DAY_OF_WEEK) + 7) % 7;
+        end.add(Calendar.DAY_OF_MONTH, days == 0 ? 7 : days);
+
+        List<TimeEntity> events =
+            new NotPhoneRepository(this).getTimeEvents();
+
+        int count = 0;
+        TimeEntity upcoming = null;
+
+        for (TimeEntity event : events) {
+            if (event.endMs > now
+                    && event.startMs < end.getTimeInMillis()) {
+                count++;
+                if (upcoming == null ||
+                        event.startMs < upcoming.startMs) {
+                    upcoming = event;
+                }
+            }
+        }
+
+        if (count == 0) {
+            value.setText(R.string.system_ticker_value);
+            next.setText(R.string.system_ticker_next);
+        } else {
+            value.setText(count + (count == 1
+                ? " event planned." : " events planned."));
+            next.setText("Next: " + upcoming.title);
+        }
+    }
+
 }
