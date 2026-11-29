@@ -49,6 +49,7 @@
 </activity>
 <activity android:name=".ui.choice.TaskListActivity" android:exported="false" />
 <activity android:name=".ui.choice.ChoiceEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.choice.PrepTasksActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" />
     </application>
 
 </manifest>
