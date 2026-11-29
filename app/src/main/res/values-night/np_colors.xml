@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode page colours (the default look of NotPhone). -->
+<resources>
+    <!-- Green LCD, dark -->
+    <color name="green_bg">#121512</color>
+    <color name="green_surface">#1C211C</color>
+    <color name="green_raised">#2A322A</color>
+    <color name="green_divider">#2A322A</color>
+    <color name="green_primary">#A8E05F</color>
+    <color name="green_on_primary">#10190A</color>
+    <color name="green_secondary">#4FD1C5</color>
+    <color name="green_on_secondary">#1A2410</color>
+    <color name="green_text">#ECF1E6</color>
+    <color name="green_muted">#A9B3A4</color>
+    <color name="green_error">#FF5470</color>
+    <color name="green_housing">#1C211C</color>
+    <color name="green_edge">#000000</color>
+    <color name="green_glitch_a">#E8FF5A</color>
+    <color name="green_glitch_b">#2FA89C</color>
+
+    <!-- Hot Pink Glitch, dark -->
+    <color name="pink_bg">#0E0A14</color>
+    <color name="pink_surface">#1D1628</color>
+    <color name="pink_raised">#2E2440</color>
+    <color name="pink_divider">#2E2440</color>
+    <color name="pink_primary">#FF4FC8</color>
+    <color name="pink_on_primary">#17000F</color>
+    <color name="pink_secondary">#3DE8F5</color>
+    <color name="pink_on_secondary">#0E0A14</color>
+    <color name="pink_text">#F8EEF8</color>
+    <color name="pink_muted">#C4B2CF</color>
+    <color name="pink_error">#FF5470</color>
+    <color name="pink_housing">#1D1628</color>
+    <color name="pink_edge">#3DE8F5</color>
+    <color name="pink_glitch_a">#FF4FC8</color>
+    <color name="pink_glitch_b">#3DE8F5</color>
+
+    <!-- Sleepy Blue, dark -->
+    <color name="blue_bg">#0F1633</color>
+    <color name="blue_surface">#1A2350</color>
+    <color name="blue_raised">#2A3568</color>
+    <color name="blue_divider">#2A3568</color>
+    <color name="blue_primary">#7FD0FF</color>
+    <color name="blue_on_primary">#06142A</color>
+    <color name="blue_secondary">#8BF0C8</color>
+    <color name="blue_on_secondary">#0F1633</color>
+    <color name="blue_text">#EAF0FF</color>
+    <color name="blue_muted">#AAB6DA</color>
+    <color name="blue_error">#FF5470</color>
+    <color name="blue_housing">#1A2350</color>
+    <color name="blue_edge">#070C20</color>
+    <color name="blue_glitch_a">#8EC5FF</color>
+    <color name="blue_glitch_b">#C9B8FF</color>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Type scale. Pixel face (?attr/np_displayFont) for titles, labels, soft keys.
+     Atkinson Hyperlegible for sentences. Nothing below 14sp. -->
+<resources>
+    <style name="NP" />
+
+    <style name="NP.Display">
+        <item name="android:fontFamily">?attr/np_displayFont</item>
+        <item name="android:textSize">48sp</item>
+        <item name="android:textColor">?attr/np_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="NP.Title">
+        <item name="android:fontFamily">?attr/np_displayFont</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">?attr/np_text</item>
+    </style>
+    <style name="NP.Label">
+        <item name="android:fontFamily">?attr/np_displayFont</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/np_text</item>
+    </style>
+    <style name="NP.Body">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+        <item name="android:textColor">?attr/np_text</item>
+    </style>
+    <style name="NP.BodyStrong" parent="NP.Body">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="NP.Caption">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/np_muted</item>
+    </style>
+    <style name="NP.Button">
+        <item name="android:fontFamily">?attr/np_displayFont</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">?attr/np_onPrimary</item>
+    </style>
+    <style name="NP.Input">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">?attr/np_text</item>
+        <item name="android:textColorHint">?attr/np_muted</item>
+    </style>
+</resources>

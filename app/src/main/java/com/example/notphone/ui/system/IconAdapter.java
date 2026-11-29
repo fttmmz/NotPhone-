@@ -28,6 +28,7 @@ public class IconAdapter extends BaseAdapter {
         ViewHolder h;
         if (convertView == null) {                       // no recycled view: build one
             convertView = LayoutInflater.from(context).inflate(R.layout.item_app, parent, false);
+            Look.card(convertView);                      // themed tile background
             h = new ViewHolder();
             h.icon = convertView.findViewById(R.id.ivIcon);
             h.label = convertView.findViewById(R.id.tvLabel);
@@ -37,7 +38,7 @@ public class IconAdapter extends BaseAdapter {
         }
         AppEntry app = getItem(position);
         h.icon.setImageResource(app.iconRes);
-        h.label.setText(app.label);
+        h.label.setText(Look.t(context, app.label));
         return convertView;
     }
 

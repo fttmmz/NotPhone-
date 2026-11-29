@@ -70,4 +70,7 @@
         <item>Chaos in human form. Please seek help.</item>
     </string-array>
     <string name="system_hidden_missing">The secret refused to open.</string>
+    <string name="system_woke_up">Woke up %1$s.</string>
+    <string name="system_ticker_value">Nothing planned.</string>
+    <string name="system_ticker_next">That\'s allowed.</string>
 </resources>

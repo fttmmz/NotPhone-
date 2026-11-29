@@ -6,25 +6,34 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.AbsoluteSizeSpan;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.GridView;
+import android.widget.ImageView;
 import android.widget.SeekBar;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -35,8 +44,11 @@ import com.example.notphone.logic.GlitchManager;
 import com.example.notphone.logic.MoodManager;
 import com.example.notphone.logic.NotificationHelper;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 public class HomeActivity extends BaseActivity {
@@ -73,7 +85,8 @@ public class HomeActivity extends BaseActivity {
         String name = getSharedPreferences("notphone", MODE_PRIVATE).getString("username", "friend");
         tvGreeting = findViewById(R.id.tvGreeting);
         tvMood = findViewById(R.id.tvMood);
-
+        View chaosRow = findViewById(R.id.chaosRow);
+        if (chaosRow != null) chaosRow.setOnClickListener(v -> showChaosDialog());   // null in the Nokia layout for now
         NotificationHelper.requestPermissionIfNeeded(this);
 
 
@@ -108,15 +121,10 @@ public class HomeActivity extends BaseActivity {
         applyMood();
     }
 
-    // Temporary integration bridge until all group modules are present.
-    private Class<?> findNotPhoneActivity(String name) {
-        try { return Class.forName(name); } catch (ClassNotFoundException e) { return null; }
-    }
-
     private void buildAppList() {
-        apps.add(new AppEntry(getString(R.string.system_app_memory), android.R.drawable.ic_menu_edit, findNotPhoneActivity("com.example.notphone.ui.memory.NotesActivity")));
-        apps.add(new AppEntry(getString(R.string.system_app_choice), android.R.drawable.ic_menu_agenda, findNotPhoneActivity("com.example.notphone.ui.choice.TaskListActivity")));
-        apps.add(new AppEntry(getString(R.string.system_app_time), android.R.drawable.ic_menu_my_calendar, findNotPhoneActivity("com.example.notphone.ui.time.CalendarActivity")));
+        apps.add(new AppEntry(getString(R.string.system_app_memory), Look.res(this, R.attr.np_iconNotes), com.example.notphone.ui.memory.NotesActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_choice), Look.res(this, R.attr.np_iconTasks), com.example.notphone.ui.choice.TaskListActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_time),   Look.res(this, R.attr.np_iconClock), com.example.notphone.ui.time.CalendarActivity.class));
     }
 
     private void setUpGrid() {
@@ -140,16 +148,71 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void setUpKeypad() {
-        int[] keyIds = { R.id.key0, R.id.key1, R.id.key2, R.id.key3, R.id.key4,
-                R.id.key5, R.id.key6, R.id.key7, R.id.key8, R.id.key9 };
-        for (int i = 0; i < keyIds.length; i++) {
-            final int number = i;                       // a lambda needs a final copy of i
-            findViewById(keyIds[i]).setOnClickListener(v -> pressKey(number));
+        Nokia.style(this);                                   // housing, LCD and soft key looks
+        updateNokiaSoftKeys();
+
+        findViewById(R.id.softLeft).setOnClickListener(v -> showNokiaMenu());
+        findViewById(R.id.softRight).setOnClickListener(v -> showChaosDialog());
+        findViewById(R.id.navUp).setOnClickListener(v -> openApp(1));     // shortcut: Choice
+        findViewById(R.id.navDown).setOnClickListener(v -> openApp(0));   // shortcut: Memory
+
+        String[][] keys = {{"1", ""}, {"2", "ABC"}, {"3", "DEF"}, {"4", "GHI"}, {"5", "JKL"}, {"6", "MNO"},
+                {"7", "PQRS"}, {"8", "TUV"}, {"9", "WXYZ"}, {"*", ""}, {"0", "+"}, {"#", ""}};
+        TableLayout pad = findViewById(R.id.keypad);
+        TableRow row = null;
+        for (int i = 0; i < keys.length; i++) {
+            if (i % 3 == 0) {                                // start a new row every 3 keys
+                row = new TableRow(this);
+                pad.addView(row);
+            }
+            String digit = keys[i][0];
+            String letters = keys[i][1];
+
+            TextView key = new TextView(this);
+            TableRow.LayoutParams lp = new TableRow.LayoutParams(0, (int) Look.dp(this, 56), 1f);
+            lp.setMargins((int) Look.dp(this, 6), (int) Look.dp(this, 4),
+                    (int) Look.dp(this, 6), (int) Look.dp(this, 4));
+            key.setLayoutParams(lp);
+            key.setGravity(Gravity.CENTER);
+            key.setTypeface(Look.display(this));
+            key.setTextSize(26);
+            key.setClickable(true);
+            key.setFocusable(true);
+            key.setContentDescription(digit);
+            Look.key(key);                                   // themed key shape and colour
+
+            SpannableString label = new SpannableString(letters.isEmpty() ? digit : digit + " " + letters);
+            if (!letters.isEmpty()) {                        // make the letters small
+                label.setSpan(new AbsoluteSizeSpan(14, true), digit.length() + 1, label.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            key.setText(label);
+
+            key.setOnClickListener(v -> {
+                if (Character.isDigit(digit.charAt(0))) {
+                    pressKey(Integer.parseInt(digit));       // 1..3 open apps, others show the Toast
+                } else {
+                    Toast.makeText(this, R.string.system_key_symbol, Toast.LENGTH_SHORT).show();
+                }
+            });
+            row.addView(key);
         }
-        View.OnClickListener decoration = v ->
-                Toast.makeText(this, R.string.system_key_symbol, Toast.LENGTH_SHORT).show();
-        findViewById(R.id.keyStar).setOnClickListener(decoration);
-        findViewById(R.id.keyHash).setOnClickListener(decoration);
+    }
+
+    private void showNokiaMenu() {
+        String[] items = new String[apps.size()];
+        for (int i = 0; i < items.length; i++) items[i] = (i + 1) + "  " + apps.get(i).label;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.menu)
+                .setItems(items, (dialog, which) -> openApp(which))
+                .show();
+    }
+
+    private void updateNokiaSoftKeys() {
+        int level = ChaosSettings.getLevel(this);
+        StringBuilder dots = new StringBuilder();
+        for (int i = 0; i < 4; i++) dots.append(i < level * 2 ? "●" : "○");
+        Nokia.softKeys(this, getString(R.string.menu), getString(R.string.chaos) + " " + dots);
     }
 
     private void pressKey(int number) {
@@ -174,9 +237,9 @@ public class HomeActivity extends BaseActivity {
         AppEntry app = apps.get(index);
         if (app.target == null) {
             Toast.makeText(this, R.string.system_coming_soon, Toast.LENGTH_SHORT).show();
-        } else {
-            try { GlitchManager.startActivity(this, new Intent(this, app.target)); } catch (ActivityNotFoundException e) { Toast.makeText(this, R.string.system_coming_soon, Toast.LENGTH_SHORT).show(); }
-        }
+        }  else {
+            GlitchManager.startActivity(this, new Intent(this, app.target));
+    }
     }
 
     @Override
@@ -234,7 +297,14 @@ public class HomeActivity extends BaseActivity {
                 .show();
     }
     // One colour per mood: Cheerful, Grumpy, Sleepy, Chaotic
-    private static final int[] MOOD_COLORS = {0xFFFFF4C2, 0xFFFFC9C9, 0xFFD6E4FF, 0xFFE8D0FF};
+    private static final int[] MOOD_PANEL = {R.color.mood_cheerful, R.color.mood_grumpy,
+            R.color.mood_sleepy, R.color.mood_chaotic};
+    private static final int[] MOOD_ON = {R.color.mood_cheerful_on, R.color.mood_grumpy_on,
+            R.color.mood_sleepy_on, R.color.mood_chaotic_on};
+    private static final int[] MOOD_FACE = {R.drawable.face_cheerful, R.drawable.face_grumpy,
+            R.drawable.face_sleepy, R.drawable.face_chaotic};
+    private static final int[] MOOD_DOT_FACE = {R.drawable.face_dot_cheerful, R.drawable.face_dot_grumpy,
+            R.drawable.face_dot_sleepy, R.drawable.face_dot_chaotic};
 
     private void applyMood() {
         int mood = MoodManager.getMood(this);
@@ -243,14 +313,52 @@ public class HomeActivity extends BaseActivity {
 
         tvGreeting.setText(String.format(greetings[mood], name));
         tvMood.setText(getString(R.string.system_mood_label, MoodManager.getName(this)));
-        int background = MOOD_COLORS[mood];
+
+
+        if (nokiaMode) {
+            ((TextView) findViewById(R.id.lcdDate)).setText(Look.t(this,
+                    new SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(new Date())));
+            ((TextView) findViewById(R.id.lcdClock)).setTypeface(Look.display(this));
+            ImageView lcdFace = findViewById(R.id.lcdFace);
+            lcdFace.setImageResource(Look.shape(this) == Look.BLUE ? MOOD_DOT_FACE[mood] : MOOD_FACE[mood]);
+            lcdFace.setImageTintList(ColorStateList.valueOf(Look.color(this, R.attr.np_lcdInk)));
+            return;
+        }
+        View panel = findViewById(R.id.moodPanel);
+
+        int fill = ContextCompat.getColor(this, MOOD_PANEL[mood]);
+        int ink = ContextCompat.getColor(this, MOOD_ON[mood]);
         int chaos = ChaosSettings.getLevel(this);
         if (chaos == ChaosSettings.UNHINGED
                 || (chaos == ChaosSettings.MILD && random.nextInt(100) < 30)) {
-            // random pastel: any hue (0-359), low saturation, full brightness
-            background = Color.HSVToColor(new float[]{random.nextInt(360), 0.25f, 1f});
+            fill = Color.HSVToColor(new float[]{random.nextInt(360), 0.25f, 1f});   // random pastel
+            ink = 0xFF1A1A1A;                            // dark text stays readable on any pastel
         }
-        findViewById(R.id.main).setBackgroundColor(background);
+        Look.panel(panel, fill);
+
+        TextView date = findViewById(R.id.moodDate);
+        date.setText(new SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(new Date()));
+        tvMood.setTextColor(ink);
+        tvGreeting.setTextColor(ink);
+        date.setTextColor(ink);
+
+        ImageView face = findViewById(R.id.moodFace);
+        face.setImageResource(Look.shape(this) == Look.BLUE ? MOOD_DOT_FACE[mood] : MOOD_FACE[mood]);
+        face.setImageTintList(ColorStateList.valueOf(ink));
+    }
+    private void refreshChaos() {
+        if (nokiaMode) {
+            updateNokiaSoftKeys();
+            return;
+        }
+        TextView label = findViewById(R.id.chaosLabel);
+        TextView pips = findViewById(R.id.chaosPips);
+
+        int level = ChaosSettings.getLevel(this);        // 0 = Off, 1 = Mild, 2 = Unhinged
+        StringBuilder dots = new StringBuilder();
+        for (int i = 0; i < 4; i++) dots.append(i < level * 2 ? "●" : "○");
+        pips.setText(dots);
+        label.setText(getResources().getStringArray(R.array.system_chaos_levels)[level]);
     }
     private boolean shouldDodge() {
         int chaos = ChaosSettings.getLevel(this);
