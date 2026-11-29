@@ -1,41 +1,29 @@
 package com.example.notphone.ui.time;
 
-import android.content.ContentValues;
 import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
+import com.example.notphone.data.TimeEntity;
 import java.util.ArrayList;
 import java.util.List;
 
-// Temporary TIME-only storage. Replace with Member B's repository after integration.
-public class TimeStore extends SQLiteOpenHelper {
-    public TimeStore(Context c) { super(c, "notphone_time.db", null, 1); }
-    @Override public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, start_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL)");
-    }
-    @Override public void onUpgrade(SQLiteDatabase db,int oldVersion,int newVersion) { }
-    public List<TimeEvent> all() { return query(null,null); }
-    public List<TimeEvent> forDay(long start,long end) {
-        return query("start_ms < ? AND end_ms > ?",new String[]{String.valueOf(end),String.valueOf(start)});
-    }
-    public List<TimeEvent> overlaps(TimeEvent e) {
-        return query("id != ? AND start_ms < ? AND end_ms > ?", new String[]{String.valueOf(e.id),String.valueOf(e.end),String.valueOf(e.start)});
-    }
-    public TimeEvent get(long id) {
-        List<TimeEvent> rows=query("id = ?",new String[]{String.valueOf(id)}); return rows.isEmpty()?null:rows.get(0);
-    }
-    private List<TimeEvent> query(String where,String[] args) {
-        List<TimeEvent> rows=new ArrayList<>();
-        try(Cursor c=getReadableDatabase().query("events",new String[]{"id","title","start_ms","end_ms"},where,args,null,null,"start_ms ASC")) {
-            while(c.moveToNext()) rows.add(new TimeEvent(c.getLong(0),c.getString(1),c.getLong(2),c.getLong(3)));
-        }
-        return rows;
-    }
+/** Compatibility facade: TIME keeps its existing API but now uses the shared Room database. */
+public class TimeStore {
+    private final com.example.notphone.data.NotPhoneRepository repository;
+    public TimeStore(Context context) { repository = new com.example.notphone.data.NotPhoneRepository(context); }
+    public List<TimeEvent> all() { return convert(repository.getTimeEvents()); }
+    public List<TimeEvent> forDay(long start, long end) { return convert(repository.getTimeEventsForDay(start, end)); }
+    public List<TimeEvent> overlaps(TimeEvent e) { return convert(repository.getOverlappingTimeEvents(e.id, e.start, e.end)); }
+    public TimeEvent get(long id) { TimeEntity e = repository.getTimeEvent(id); return e == null ? null : convert(e); }
     public long save(TimeEvent e) {
-        ContentValues v=new ContentValues(); v.put("title",e.title); v.put("start_ms",e.start); v.put("end_ms",e.end);
-        if(e.id==0) return getWritableDatabase().insertOrThrow("events",null,v);
-        getWritableDatabase().update("events",v,"id = ?",new String[]{String.valueOf(e.id)}); return e.id;
+        TimeEntity row = new TimeEntity(e.title, e.start, e.end);
+        row.id = e.id;
+        return repository.saveTimeEvent(row);
     }
-    public void delete(long id) {getWritableDatabase().delete("events","id = ?",new String[]{String.valueOf(id)});}
+    public void delete(long id) { repository.deleteTimeEvent(id); }
+    public void close() { /* Room database is application-scoped. */ }
+    private List<TimeEvent> convert(List<TimeEntity> rows) {
+        List<TimeEvent> result = new ArrayList<>();
+        for (TimeEntity row : rows) result.add(convert(row));
+        return result;
+    }
+    private TimeEvent convert(TimeEntity row) { return new TimeEvent(row.id, row.title, row.startMs, row.endMs); }
 }
