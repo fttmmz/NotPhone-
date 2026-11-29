@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:padding="18dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MEMORY EDITOR" android:textSize="24sp" android:textStyle="bold" />
-        <EditText android:id="@+id/memory_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Memory title" android:inputType="textCapSentences" />
-        <EditText android:id="@+id/memory_content" android:layout_width="match_parent" android:layout_height="160dp" android:gravity="top" android:hint="Write your memory..." android:inputType="textCapSentences|textMultiLine" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Choose a reaction" />
-        <Spinner android:id="@+id/memory_reaction" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <Button android:id="@+id/memory_capsule" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Set Time Capsule date" />
-        <Button android:id="@+id/memory_clear_capsule" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Remove Time Capsule" />
-        <Button android:id="@+id/memory_delete" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delete memory" />
-        <Button android:id="@+id/memory_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save memory" />
-        <Button android:id="@+id/memory_cancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancel" />
-    </LinearLayout>
-</ScrollView>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/memory_editor_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MEMORY EDITOR" android:textSize="24sp" android:textStyle="bold" />
+            <EditText android:id="@+id/memory_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Memory title" android:inputType="textCapSentences" />
+            <EditText android:id="@+id/memory_content" android:layout_width="match_parent" android:layout_height="160dp" android:gravity="top" android:hint="Write your memory..." android:inputType="textCapSentences|textMultiLine" />
+            <ToggleButton android:id="@+id/memory_float_toggle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textOn="Floating words: ON" android:textOff="Floating words: OFF" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Choose a reaction" />
+            <Spinner android:id="@+id/memory_reaction" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@+id/memory_capsule" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Set Time Capsule date" />
+            <Button android:id="@+id/memory_clear_capsule" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Remove Time Capsule" />
+            <Button android:id="@+id/memory_delete" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delete memory" />
+            <Button android:id="@+id/memory_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save memory" />
+            <Button android:id="@+id/memory_cancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancel" />
+        </LinearLayout>
+    </ScrollView>
+    <FrameLayout android:id="@+id/memory_float_overlay" android:layout_width="match_parent" android:layout_height="match_parent" android:clickable="false" android:focusable="false" />
+</FrameLayout>

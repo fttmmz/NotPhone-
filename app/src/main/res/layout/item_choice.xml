@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-    <TextView android:id="@+id/choice_row_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold" />
-    <TextView android:id="@+id/choice_row_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="3dp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <Button android:id="@+id/choice_postpone" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Not Today" />
-        <Button android:id="@+id/choice_done" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Done" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <CheckBox android:id="@+id/choice_check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:focusable="false" android:focusableInTouchMode="false" />
+        <TextView android:id="@+id/choice_row_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="17sp" android:textStyle="bold" />
     </LinearLayout>
+    <TextView android:id="@+id/choice_row_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="3dp" />
+    <Button android:id="@+id/choice_postpone" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false" android:text="Not Today" />
 </LinearLayout>

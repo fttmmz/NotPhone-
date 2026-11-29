@@ -23,4 +23,9 @@ public class MemoryEntity {
         this.unlockAt = unlockAt;
         this.reaction = reaction;
     }
+
+    /** Text used by the list search filter. A sealed capsule is only searchable as "time capsule". */
+    @Override public String toString() {
+        return unlockAt > System.currentTimeMillis() ? "time capsule" : (title + " " + content);
+    }
 }

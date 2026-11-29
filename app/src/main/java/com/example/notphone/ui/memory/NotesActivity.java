@@ -1,6 +1,5 @@
 package com.example.notphone.ui.memory;
 
-import android.content.Intent;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -16,6 +15,7 @@ public class NotesActivity extends BaseActivity implements MemoryListFragment.Li
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_notes);
+        SafeArea.apply(findViewById(R.id.memory_root));
         twoPane = findViewById(R.id.memory_detail_container) != null;
         FragmentManager fm = getSupportFragmentManager();
         if (state != null) fm.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE); // rebuild cleanly after rotation
@@ -35,5 +35,13 @@ public class NotesActivity extends BaseActivity implements MemoryListFragment.Li
         } else {
             fm.beginTransaction().replace(R.id.memory_list_container, MemoryDetailFragment.newInstance(memory.id)).addToBackStack("detail").commit();
         }
+    }
+
+    @Override public void onMemoryDeleted(long id) {
+        if (!twoPane) return;
+        FragmentManager fm = getSupportFragmentManager();
+        Fragment f = fm.findFragmentById(R.id.memory_detail_container);
+        if (f instanceof MemoryDetailFragment && ((MemoryDetailFragment) f).getMemoryId() == id)
+            fm.beginTransaction().replace(R.id.memory_detail_container, new MemoryDetailFragment()).commit();
     }
 }

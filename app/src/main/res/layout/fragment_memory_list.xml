@@ -3,6 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MEMORY" android:textSize="26sp" android:textStyle="bold" />
     <Button android:id="@+id/memory_add" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Add memory" />
+    <SearchView android:id="@+id/memory_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:iconifiedByDefault="false" android:queryHint="Search memories" />
     <ListView android:id="@+id/memory_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp" />
-    <TextView android:id="@+id/memory_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="No memories yet. Tap Add memory." />
+    <TextView android:id="@+id/memory_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="No memories to show." />
 </LinearLayout>

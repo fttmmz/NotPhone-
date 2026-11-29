@@ -28,7 +28,7 @@ public class NoteAdapter extends ArrayAdapter<MemoryEntity> {
         boolean locked = item.unlockAt > System.currentTimeMillis();
         holder.title.setText(locked ? "🔒 Time Capsule" : item.title);
         String date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(item.createdAt));
-        holder.subtitle.setText(locked ? "Unlocks " + DateFormat.getDateInstance().format(new Date(item.unlockAt)) : date + "  •  " + (item.reaction == null ? "No reaction" : item.reaction));
+        holder.subtitle.setText(locked ? "Unlocks " + DateFormat.getDateTimeInstance().format(new Date(item.unlockAt)) : date + "  •  " + (item.reaction == null ? "No reaction" : item.reaction));
         return convertView;
     }
 }
