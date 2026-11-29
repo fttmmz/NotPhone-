@@ -2,6 +2,8 @@ package com.example.notphone.ui.time;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
+import android.content.Intent;
+import com.example.notphone.ui.choice.PrepTasksActivity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -39,7 +41,33 @@ public class EventEditorActivity extends BaseActivity {
         TimeEvent e=new TimeEvent(id,name,start,end);List<TimeEvent> conflicts=OverlapChecker.find(store,e);
         if(!conflicts.isEmpty()){StringBuilder message=new StringBuilder();for(TimeEvent other:conflicts)message.append(name).append(" / ").append(other.title).append("\n");new AlertDialog.Builder(this).setTitle(R.string.time_paradox).setMessage(message.toString()).setNegativeButton(R.string.time_change,null).setPositiveButton(R.string.time_save_anyway,(d,w)->{MoodManager.onParadox(this);persist(e);}).show();}else persist(e);
     }
-    private void persist(TimeEvent e){store.save(e);if(e.start<System.currentTimeMillis()&&ChaosSettings.isOn(this))Toast.makeText(this,R.string.time_past_joke,Toast.LENGTH_LONG).show();else Toast.makeText(this,R.string.time_saved,Toast.LENGTH_SHORT).show();setResult(RESULT_OK);finish();}
+    private void persist(TimeEvent e){store.save(e);if(e.start<System.currentTimeMillis()&&ChaosSettings.isOn(this))Toast.makeText(this,R.string.time_past_joke,Toast.LENGTH_LONG).show();else Toast.makeText(this,R.string.time_saved,Toast.LENGTH_SHORT).show();setResult(RESULT_OK);
+        if (e.id == 0) {
+            new AlertDialog.Builder(this)
+                .setTitle("Prepare for your event?")
+                .setMessage("NotPhone can create three preparation tasks for you.")
+                .setPositiveButton("Yes", (d,w) -> {
+                    Intent i = new Intent(this, PrepTasksActivity.class);
+                    i.putExtra(PrepTasksActivity.EXTRA_EVENT_TITLE, e.title);
+                    startActivityForResult(i, Keys.REQ_PREP_TASKS);
+                })
+                .setNegativeButton("No thanks", (d,w) -> finish())
+                .setOnCancelListener(d -> finish())
+                .show();
+        } else finish();
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == Keys.REQ_PREP_TASKS) {
+            if (result == RESULT_OK && data != null) {
+                int count = data.getIntExtra(PrepTasksActivity.EXTRA_COUNT, 0);
+                Toast.makeText(this, count + " preparation tasks created", Toast.LENGTH_LONG).show();
+            }
+            finish();
+        }
+    }
     @Override protected void onSaveInstanceState(Bundle b){b.putLong("start",start);b.putLong("end",end);b.putString("title",title.getText().toString());super.onSaveInstanceState(b);}
     @Override protected void onDestroy(){store.close();super.onDestroy();}
 }

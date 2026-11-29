@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.example.notphone.R;
 import com.example.notphone.data.ChoiceEntity;
 import com.example.notphone.data.NotPhoneRepository;
-import com.example.notphone.logic.MoodManager;
+import com.example.notphone.logic.AchievementManager;
 import com.example.notphone.ui.memory.SafeArea;
 import com.example.notphone.ui.system.BaseActivity;
 
@@ -27,7 +27,7 @@ public class TaskListActivity extends BaseActivity {
             @Override public void toggleDone(ChoiceEntity item) {
                 item.completed = !item.completed; if (item.completed) item.postponedUntil = 0;
                 repository.saveChoice(item);
-                if (item.completed) MoodManager.onTaskCompleted(TaskListActivity.this);
+                if (item.completed) AchievementManager.onTaskCompleted(TaskListActivity.this);
                 refresh();
             }
         });
