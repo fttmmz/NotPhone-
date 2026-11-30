@@ -3,6 +3,8 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.content.Intent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.notphone.ui.choice.PrepTasksActivity;
 import android.view.View;
 import android.widget.Button;
@@ -18,6 +20,12 @@ import java.util.Calendar;
 import java.util.List;
 
 public class EventEditorActivity extends BaseActivity {
+
+    private final ActivityResultLauncher<Intent> prepTasksLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> handlePrepResult(result.getResultCode(), result.getData()));
+
     public static final String EVENT_ID="com.example.notphone.EVENT_ID";
     private TimeStore store;private long id,start,end;private EditText title;
     @Override protected void onCreate(Bundle b){
@@ -49,7 +57,7 @@ public class EventEditorActivity extends BaseActivity {
                 .setPositiveButton("Yes", (d,w) -> {
                     Intent i = new Intent(this, PrepTasksActivity.class);
                     i.putExtra(PrepTasksActivity.EXTRA_EVENT_TITLE, e.title);
-                    startActivityForResult(i, Keys.REQ_PREP_TASKS);
+                    prepTasksLauncher.launch(i);
                 })
                 .setNegativeButton("No thanks", (d,w) -> finish())
                 .setOnCancelListener(d -> finish())
@@ -57,16 +65,13 @@ public class EventEditorActivity extends BaseActivity {
         } else finish();
     }
 
-    @Override
-    protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (request == Keys.REQ_PREP_TASKS) {
-            if (result == RESULT_OK && data != null) {
-                int count = data.getIntExtra(PrepTasksActivity.EXTRA_COUNT, 0);
-                Toast.makeText(this, count + " preparation tasks created", Toast.LENGTH_LONG).show();
-            }
-            finish();
+    private void handlePrepResult(int result, Intent data) {
+        if (result == RESULT_OK && data != null) {
+            int count = data.getIntExtra(PrepTasksActivity.EXTRA_COUNT, 0);
+            Toast.makeText(this, count + " preparation tasks created",
+                Toast.LENGTH_LONG).show();
         }
+        finish();
     }
     @Override protected void onSaveInstanceState(Bundle b){b.putLong("start",start);b.putLong("end",end);b.putString("title",title.getText().toString());super.onSaveInstanceState(b);}
     @Override protected void onDestroy(){store.close();super.onDestroy();}

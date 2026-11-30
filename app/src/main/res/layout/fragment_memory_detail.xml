@@ -11,6 +11,16 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <ImageButton
+            android:id="@+id/memory_detail_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:onClick="goBack"
+            android:src="@drawable/ic_back"
+            app:tint="?attr/np_text" />
+
         <TextView
             android:id="@+id/memory_detail_title"
             style="@style/NP.Title"

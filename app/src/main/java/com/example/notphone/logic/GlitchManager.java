@@ -42,4 +42,60 @@ public final class GlitchManager {
             from.overridePendingTransition(R.anim.glitch_in, R.anim.glitch_out);
         }
     }
+
+
+    public static void chaoticBack(Activity from, View button,
+                                   Runnable navigate) {
+        int chaos = ChaosSettings.getLevel(from);
+
+        if (chaos == ChaosSettings.OFF) {
+            navigate.run();
+            return;
+        }
+
+        if (!button.isEnabled()) return;
+        button.setEnabled(false);
+
+        boolean wild = chaos == ChaosSettings.UNHINGED;
+        float dp = from.getResources().getDisplayMetrics().density;
+        float distance = (wild ? 20f : 10f) * dp;
+
+        View screen = from.findViewById(android.R.id.content);
+
+        ObjectAnimator shake = ObjectAnimator.ofFloat(
+            screen, "translationX", 0f, distance,
+            -distance, distance / 2, -distance / 2, 0f);
+
+        ObjectAnimator turn = ObjectAnimator.ofFloat(
+            button, "rotation", 0f, wild ? 360f : 15f,
+            wild ? 360f : -15f, wild ? 360f : 0f);
+
+        AnimatorSet animation = new AnimatorSet();
+        animation.playTogether(shake, turn);
+        animation.setDuration(wild ? 550 : 350);
+
+        animation.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator animation) {
+                screen.setTranslationX(0f);
+                button.setRotation(0f);
+                button.setEnabled(true);
+
+                if (from.isFinishing() || from.isDestroyed()
+                        || !button.isAttachedToWindow()) return;
+
+                if (wild) {
+                    android.widget.Toast.makeText(
+                        from, R.string.chaos_back_message,
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show();
+                }
+
+                navigate.run();
+            }
+        });
+
+        animation.start();
+    }
+
 }

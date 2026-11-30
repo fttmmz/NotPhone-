@@ -8,7 +8,10 @@ public class AchievementsActivity extends ListActivity {
   TimeInsets.apply(findViewById(R.id.challenge_root));
  }
 
- public void goBack(View v) { finish(); } // the top bar's back arrow
+ public void goBack(View v) {
+  com.example.notphone.logic.GlitchManager.chaoticBack(
+      this, v, () -> finish());
+ } // the top bar's back arrow
  @Override protected void onResume(){
   super.onResume();
   setListAdapter(new ArrayAdapter<String>(this,R.layout.challenge_achievement_row,AchievementManager.getAll(this)));

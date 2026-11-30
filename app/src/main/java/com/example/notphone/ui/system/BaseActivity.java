@@ -35,6 +35,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected boolean autoSkin() { return true; }
     // Used by the top bar's back arrow (android:onClick="goBack" in the layouts)
     public void goBack(View v) {
-        getOnBackPressedDispatcher().onBackPressed();   // same as the system Back button
+        com.example.notphone.logic.GlitchManager.chaoticBack(
+            this, v, () -> getOnBackPressedDispatcher().onBackPressed());   // same as the system Back button
     }
 }
