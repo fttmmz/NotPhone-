@@ -25,6 +25,10 @@ public class MemoryDetailFragment extends Fragment {
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state)
     { View v = inflater.inflate(R.layout.fragment_memory_detail, container, false);
         Look.skin(v);
+        if (requireActivity().findViewById(R.id.memory_detail_container) != null) {
+            v.findViewById(R.id.memory_detail_back).setVisibility(View.GONE);
+        }
+
         return v;}
 
     /** Reload every time we come back (e.g. after editing), so the pane never shows old text. */

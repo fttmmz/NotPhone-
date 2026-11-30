@@ -86,13 +86,12 @@ and achievements. Photo proof images are stored in internal storage.
 
    git clone https://github.com/fttmmz/NotPhone-.git
 
-2. During integration, check out the integration-test branch.
-3. Open the project folder in Android Studio.
-4. Allow Gradle synchronization to complete.
-5. Install Android SDK 37 if required.
-6. Select an Android emulator or physical device running API 26 or higher.
-7. Press Run to launch NotPhone.
-8. Complete the initial setup and select your preferred interface.
+2. Open the project folder in Android Studio.
+3. Allow Gradle synchronization to complete.
+4. Install Android SDK 37 if required.
+5. Select an Android emulator or physical device running API 26 or higher.
+6. Press Run to launch NotPhone.
+7. Complete the initial setup and select your preferred interface.
 
 ## Screenshots
 

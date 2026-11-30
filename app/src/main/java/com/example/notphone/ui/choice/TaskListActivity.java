@@ -1,8 +1,9 @@
 package com.example.notphone.ui.choice;
 
 import android.content.Intent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import android.os.Bundle;
-import com.example.notphone.logic.Keys;
 import com.example.notphone.ui.challenge.ProofActivity;
 import com.example.notphone.ui.challenge.GuiltDialogFragment;
 import android.widget.ListView;
@@ -16,6 +17,12 @@ import com.example.notphone.ui.memory.SafeArea;
 import com.example.notphone.ui.system.BaseActivity;
 
 public class TaskListActivity extends BaseActivity {
+
+    private final ActivityResultLauncher<Intent> proofLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> handleProofResult(result.getResultCode(), result.getData()));
+
     private NotPhoneRepository repository;
     private ChoiceAdapter adapter;
     private TextView summary;
@@ -41,9 +48,8 @@ public class TaskListActivity extends BaseActivity {
                         .setMessage("NotPhone wants proof.")
                         .setPositiveButton("Photo proof", (d,w) -> {
                             pendingTaskId = item.id;
-                            startActivityForResult(
-                                new Intent(TaskListActivity.this, ProofActivity.class),
-                                Keys.REQ_PROOF);
+                            proofLauncher.launch(
+                                new Intent(TaskListActivity.this, ProofActivity.class));
                         })
                         .setNeutralButton("Complete normally", (d,w) -> completeTask(item))
                         .setNegativeButton("Cancel", null)
@@ -79,10 +85,7 @@ public class TaskListActivity extends BaseActivity {
         }
     }
 
-    @Override
-    protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (request != Keys.REQ_PROOF) return;
+    private void handleProofResult(int result, Intent data) {
 
         if (result == RESULT_OK && data != null) {
             for (ChoiceEntity item : repository.getChoices()) {
