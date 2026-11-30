@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/choice_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/np_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top bar: back arrow + title (goBack is in BaseActivity) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back"
+                android:onClick="goBack"
+                android:src="@drawable/ic_back"
+                app:tint="?attr/np_text" />
+
+            <TextView
+                style="@style/NP.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/np_title_choice" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/choice_summary"
+            style="@style/NP.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ListView
+                android:id="@+id/choice_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="?attr/np_divider"
+                android:dividerHeight="1dp"
+                android:paddingBottom="96dp" />
+
+            <TextView
+                android:id="@+id/choice_empty"
+                style="@style/NP.Body"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:drawableTop="@drawable/face_flat"
+                android:drawableTint="?attr/np_muted"
+                android:drawablePadding="16dp"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="@string/np_choice_empty"
+                android:textColor="?attr/np_muted" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/choice_add"
+        style="@style/NP.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="@string/np_add_choice" />
+</FrameLayout>

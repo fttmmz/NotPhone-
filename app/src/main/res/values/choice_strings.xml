@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="choice_sarcasm">
+        <item>Not today? Bold choice.</item>
+        <item>Postponed again. Shocking.</item>
+        <item>Tomorrow-you must be thrilled.</item>
+        <item>At this point it is a lifestyle.</item>
+        <item>The task has filed a complaint.</item>
+    </string-array>
+</resources>

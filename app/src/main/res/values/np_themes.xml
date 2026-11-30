@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.NotPhone" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/atkinson</item>
+        <item name="fontFamily">@font/atkinson</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:textColorHint">?attr/np_muted</item>
+    </style>
+
+    <!-- ===== Green LCD ===== -->
+    <style name="Theme.NotPhone.Green" parent="Base.NotPhone">
+        <item name="np_bg">@color/green_bg</item>
+        <item name="np_surface">@color/green_surface</item>
+        <item name="np_raised">@color/green_raised</item>
+        <item name="np_divider">@color/green_divider</item>
+        <item name="np_primary">@color/green_primary</item>
+        <item name="np_onPrimary">@color/green_on_primary</item>
+        <item name="np_secondary">@color/green_secondary</item>
+        <item name="np_onSecondary">@color/green_on_secondary</item>
+        <item name="np_text">@color/green_text</item>
+        <item name="np_muted">@color/green_muted</item>
+        <item name="np_error">@color/green_error</item>
+        <item name="np_housing">@color/green_housing</item>
+        <item name="np_edge">@color/green_edge</item>
+        <item name="np_glitchA">@color/green_glitch_a</item>
+        <item name="np_glitchB">@color/green_glitch_b</item>
+        <item name="np_lcd">@color/lcd_green</item>
+        <item name="np_lcdInk">@color/lcd_green_ink</item>
+        <item name="np_lcdDanger">@color/lcd_green_danger</item>
+        <item name="np_logoOut">@color/logo_green_out</item>
+        <item name="np_logoBody">@color/logo_green_body</item>
+        <item name="np_logoScreen">@color/logo_green_screen</item>
+        <item name="np_logoInk">@color/logo_green_ink</item>
+        <item name="np_wmBlock">@color/green_text</item>
+        <item name="np_displayFont">@font/pixelify</item>
+        <item name="np_iconNotes">@drawable/ic_notes</item>
+        <item name="np_iconTasks">@drawable/ic_tasks</item>
+        <item name="np_iconClock">@drawable/ic_clock</item>
+        <item name="np_shape">0</item>
+        <item name="np_lowercase">false</item>
+
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorOnPrimary">@color/green_on_primary</item>
+        <item name="colorSecondary">@color/green_secondary</item>
+        <item name="colorOnSecondary">@color/green_on_secondary</item>
+        <item name="colorSurface">@color/green_surface</item>
+        <item name="colorOnSurface">@color/green_text</item>
+        <item name="colorOnSurfaceVariant">@color/green_muted</item>
+        <item name="colorOutline">@color/green_divider</item>
+        <item name="colorError">@color/green_error</item>
+        <item name="android:colorBackground">@color/green_bg</item>
+        <item name="android:windowBackground">@color/green_bg</item>
+        <item name="android:statusBarColor">@color/green_bg</item>
+        <item name="android:navigationBarColor">@color/green_bg</item>
+    </style>
+
+    <!-- ===== Hot Pink Glitch ===== -->
+    <style name="Theme.NotPhone.Pink" parent="Base.NotPhone">
+        <item name="np_bg">@color/pink_bg</item>
+        <item name="np_surface">@color/pink_surface</item>
+        <item name="np_raised">@color/pink_raised</item>
+        <item name="np_divider">@color/pink_divider</item>
+        <item name="np_primary">@color/pink_primary</item>
+        <item name="np_onPrimary">@color/pink_on_primary</item>
+        <item name="np_secondary">@color/pink_secondary</item>
+        <item name="np_onSecondary">@color/pink_on_secondary</item>
+        <item name="np_text">@color/pink_text</item>
+        <item name="np_muted">@color/pink_muted</item>
+        <item name="np_error">@color/pink_error</item>
+        <item name="np_housing">@color/pink_housing</item>
+        <item name="np_edge">@color/pink_edge</item>
+        <item name="np_glitchA">@color/pink_glitch_a</item>
+        <item name="np_glitchB">@color/pink_glitch_b</item>
+        <item name="np_lcd">@color/lcd_pink</item>
+        <item name="np_lcdInk">@color/lcd_pink_ink</item>
+        <item name="np_lcdDanger">@color/lcd_pink_danger</item>
+        <item name="np_logoOut">@color/logo_pink_out</item>
+        <item name="np_logoBody">@color/logo_pink_body</item>
+        <item name="np_logoScreen">@color/logo_pink_screen</item>
+        <item name="np_logoInk">@color/logo_pink_ink</item>
+        <item name="np_wmBlock">@color/pink_primary</item>
+        <item name="np_displayFont">@font/pixelify</item>
+        <item name="np_iconNotes">@drawable/ic_fill_notes</item>
+        <item name="np_iconTasks">@drawable/ic_fill_tasks</item>
+        <item name="np_iconClock">@drawable/ic_fill_clock</item>
+        <item name="np_shape">1</item>
+        <item name="np_lowercase">false</item>
+
+        <item name="colorPrimary">@color/pink_primary</item>
+        <item name="colorOnPrimary">@color/pink_on_primary</item>
+        <item name="colorSecondary">@color/pink_secondary</item>
+        <item name="colorOnSecondary">@color/pink_on_secondary</item>
+        <item name="colorSurface">@color/pink_surface</item>
+        <item name="colorOnSurface">@color/pink_text</item>
+        <item name="colorOnSurfaceVariant">@color/pink_muted</item>
+        <item name="colorOutline">@color/pink_divider</item>
+        <item name="colorError">@color/pink_error</item>
+        <item name="android:colorBackground">@color/pink_bg</item>
+        <item name="android:windowBackground">@color/pink_bg</item>
+        <item name="android:statusBarColor">@color/pink_bg</item>
+        <item name="android:navigationBarColor">@color/pink_bg</item>
+    </style>
+
+    <!-- ===== Sleepy Blue ===== -->
+    <style name="Theme.NotPhone.Blue" parent="Base.NotPhone">
+        <item name="np_bg">@color/blue_bg</item>
+        <item name="np_surface">@color/blue_surface</item>
+        <item name="np_raised">@color/blue_raised</item>
+        <item name="np_divider">@color/blue_divider</item>
+        <item name="np_primary">@color/blue_primary</item>
+        <item name="np_onPrimary">@color/blue_on_primary</item>
+        <item name="np_secondary">@color/blue_secondary</item>
+        <item name="np_onSecondary">@color/blue_on_secondary</item>
+        <item name="np_text">@color/blue_text</item>
+        <item name="np_muted">@color/blue_muted</item>
+        <item name="np_error">@color/blue_error</item>
+        <item name="np_housing">@color/blue_housing</item>
+        <item name="np_edge">@color/blue_edge</item>
+        <item name="np_glitchA">@color/blue_glitch_a</item>
+        <item name="np_glitchB">@color/blue_glitch_b</item>
+        <item name="np_lcd">@color/lcd_blue</item>
+        <item name="np_lcdInk">@color/lcd_blue_ink</item>
+        <item name="np_lcdDanger">@color/lcd_blue_danger</item>
+        <item name="np_logoOut">@color/logo_blue_out</item>
+        <item name="np_logoBody">@color/logo_blue_body</item>
+        <item name="np_logoScreen">@color/logo_blue_screen</item>
+        <item name="np_logoInk">@color/logo_blue_ink</item>
+        <item name="np_wmBlock">@color/blue_text</item>
+        <item name="np_displayFont">@font/dotgothic16_regular</item>
+        <item name="np_iconNotes">@drawable/ic_dot_notes</item>
+        <item name="np_iconTasks">@drawable/ic_dot_tasks</item>
+        <item name="np_iconClock">@drawable/ic_dot_clock</item>
+        <item name="np_shape">2</item>
+        <item name="np_lowercase">true</item>
+
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorOnPrimary">@color/blue_on_primary</item>
+        <item name="colorSecondary">@color/blue_secondary</item>
+        <item name="colorOnSecondary">@color/blue_on_secondary</item>
+        <item name="colorSurface">@color/blue_surface</item>
+        <item name="colorOnSurface">@color/blue_text</item>
+        <item name="colorOnSurfaceVariant">@color/blue_muted</item>
+        <item name="colorOutline">@color/blue_divider</item>
+        <item name="colorError">@color/blue_error</item>
+        <item name="android:colorBackground">@color/blue_bg</item>
+        <item name="android:windowBackground">@color/blue_bg</item>
+        <item name="android:statusBarColor">@color/blue_bg</item>
+        <item name="android:navigationBarColor">@color/blue_bg</item>
+    </style>
+
+</resources>

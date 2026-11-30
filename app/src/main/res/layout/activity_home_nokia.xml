@@ -1,38 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main"
+    android:background="?attr/np_bg"
+    android:fillViewport="true">
 
-    <TextView android:id="@+id/tvGreeting" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:textSize="24sp"/>
-    <TextView android:id="@+id/tvMood" android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="16dp" android:padding="12dp" android:background="#C5E1A5"
-        android:fontFamily="monospace" android:textSize="22sp"
-        android:text="@string/system_nokia_menu"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TableLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="16dp" android:stretchColumns="*">
-        <TableRow>
-            <Button android:id="@+id/key1" style="@style/NokiaKey" android:text="1"/>
-            <Button android:id="@+id/key2" style="@style/NokiaKey" android:text="2"/>
-            <Button android:id="@+id/key3" style="@style/NokiaKey" android:text="3"/>
-        </TableRow>
-        <TableRow>
-            <Button android:id="@+id/key4" style="@style/NokiaKey" android:text="4"/>
-            <Button android:id="@+id/key5" style="@style/NokiaKey" android:text="5"/>
-            <Button android:id="@+id/key6" style="@style/NokiaKey" android:text="6"/>
-        </TableRow>
-        <TableRow>
-            <Button android:id="@+id/key7" style="@style/NokiaKey" android:text="7"/>
-            <Button android:id="@+id/key8" style="@style/NokiaKey" android:text="8"/>
-            <Button android:id="@+id/key9" style="@style/NokiaKey" android:text="9"/>
-        </TableRow>
-        <TableRow>
-            <Button android:id="@+id/keyStar" style="@style/NokiaKey" android:text="*"/>
-            <Button android:id="@+id/key0" style="@style/NokiaKey" android:text="0"/>
-            <Button android:id="@+id/keyHash" style="@style/NokiaKey" android:text="#"/>
-        </TableRow>
-    </TableLayout>
-</LinearLayout>
+        <FrameLayout
+            android:id="@+id/housing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:id="@+id/lcd"
+                android:layout_width="match_parent"
+                android:layout_height="320dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMood"
+                    style="@style/NP.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="?attr/np_lcdInk"
+                    android:textSize="14sp" />
+
+                <TextClock
+                    android:id="@+id/lcdClock"
+                    style="@style/NP.Display"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:gravity="center"
+                    android:textColor="?attr/np_lcdInk" />
+
+                <TextView
+                    android:id="@+id/lcdDate"
+                    style="@style/NP.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="?attr/np_lcdInk"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <ImageView
+                        android:id="@+id/lcdFace"
+                        android:layout_width="72dp"
+                        android:layout_height="48dp"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        style="@style/NP.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="?attr/np_lcdInk"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <include layout="@layout/lcd_soft_labels" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <include layout="@layout/nokia_keys" />
+
+        <TableLayout
+            android:id="@+id/keypad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:stretchColumns="*" />
+    </LinearLayout>
+</ScrollView>

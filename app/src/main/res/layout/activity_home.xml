@@ -1,10 +1,182 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
-    <TextView android:id="@+id/tvGreeting" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:textSize="24sp"/>
-    <TextView android:id="@+id/tvMood" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginBottom="16dp"/>
-    <GridView android:id="@+id/gvApps" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1" android:numColumns="3"/>
-</LinearLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main"
+    android:background="?attr/np_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- Header lockup: mini phone + wordmark. Hold the phone 3 s for the secret. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="30dp"
+                android:layout_height="46dp"
+                android:contentDescription="@string/logo_desc"
+                android:src="@drawable/logo_phone" />
+
+            <ImageView
+                android:layout_width="91dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="10dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wordmark" />
+        </LinearLayout>
+
+        <!-- Mood panel: solid block, never a screen tint -->
+        <LinearLayout
+            android:id="@+id/moodPanel"
+            android:layout_width="match_parent"
+            android:layout_height="264dp"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvMood"
+                    style="@style/NP.Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/moodDate"
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/moodFace"
+                android:layout_width="192dp"
+                android:layout_height="0dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                style="@style/NP.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Chaos level status line -->
+        <LinearLayout
+            android:id="@+id/chaosRow"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/NP.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/chaos"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                android:id="@+id/chaosPips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:textColor="?attr/np_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/chaosLabel"
+                style="@style/NP.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+
+        <!-- App grid: our GridView + IconAdapter, each cell styled as a tile -->
+        <GridView
+            android:id="@+id/gvApps"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
+            android:horizontalSpacing="8dp"
+            android:numColumns="3"
+            android:stretchMode="columnWidth" />
+
+        <!-- LCD ticker -->
+        <LinearLayout
+            android:id="@+id/ticker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/this_week"
+                android:textColor="?attr/np_lcdInk"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tickerValue"
+                style="@style/NP.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/system_ticker_value"
+                android:textColor="?attr/np_lcdInk"
+                android:textSize="22sp" />
+
+            <TextView
+                android:id="@+id/tickerNext"
+                style="@style/NP.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/system_ticker_next"
+                android:textColor="?attr/np_lcdInk" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

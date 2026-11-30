@@ -1,60 +1,277 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView android:layout_width="match_parent"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:layout_editor_absoluteY="506dp"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main">
+    android:background="?attr/np_bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="56dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/logo_phone" />
+
+            <ImageView
+                android:layout_width="182dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="14dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/wordmark" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/NP.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tagline"
+            android:textColor="?attr/np_muted" />
+
+        <TextView
+            style="@style/NP.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:labelFor="@+id/setupName"
+            android:text="@string/your_name" />
+
+        <EditText
+            android:id="@+id/setupName"
+            style="@style/NP.Input"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="4dp"
+            android:autofillHints="name"
+            android:importantForAutofill="yes"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="24" />
+
+        <TextView
+            style="@style/NP.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/interface_label" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" >
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/etUsername"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ems="10"
-                android:inputType="text"
-                android:hint="Enter your name" />
+            <LinearLayout
+                android:id="@+id/optNokia"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
 
-            <RadioGroup
-                android:id="@+id/rgInterface"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" >
+                <View
+                    android:id="@+id/thumbNokia"
+                    android:layout_width="76dp"
+                    android:layout_height="40dp" />
 
-                <RadioButton
-                    android:id="@+id/rbNokia"
-                    android:layout_width="match_parent"
+                <TextView
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nokia"
-                    />
+                    android:layout_marginTop="8dp"
+                    android:text="@string/NotNokia" />
+            </LinearLayout>
 
-                <RadioButton
-                    android:id="@+id/rbAndroid"
-                    android:layout_width="match_parent"
+            <LinearLayout
+                android:id="@+id/optAndroid"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/thumbAndroid"
+                    android:layout_width="76dp"
+                    android:layout_height="40dp" />
+
+                <TextView
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Android"
-                    android:checked="true"/>
-
-            </RadioGroup>
-
-            <Spinner
-                android:id="@+id/spTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <Spinner
-                android:id="@+id/spMood"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <Button
-                android:id="@+id/btnStart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Start" />
+                    android:layout_marginTop="8dp"
+                    android:text="@string/NotAndroid" />
+            </LinearLayout>
         </LinearLayout>
-    </ScrollView>
 
+        <TextView
+            style="@style/NP.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/theme_label" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/optGreen"
+                android:layout_width="0dp"
+                android:layout_height="88dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/swatchGreen"
+                    android:layout_width="48dp"
+                    android:layout_height="18dp" />
+
+                <TextView
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/green_lcd"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/optPink"
+                android:layout_width="0dp"
+                android:layout_height="88dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/swatchPink"
+                    android:layout_width="48dp"
+                    android:layout_height="18dp" />
+
+                <TextView
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/hot_pink"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/optBlue"
+                android:layout_width="0dp"
+                android:layout_height="88dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/swatchBlue"
+                    android:layout_width="48dp"
+                    android:layout_height="18dp" />
+
+                <TextView
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/sleepy_blue"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/moodBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <ImageView
+                android:id="@+id/bannerFace"
+                android:layout_width="60dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/bannerText"
+                    style="@style/NP.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/bannerSub"
+                    style="@style/NP.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mood_assigned" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/reroll"
+                style="@style/NP.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/reroll"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/start"
+            style="@style/NP.Button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/start"
+            android:textSize="20sp" />
+    </LinearLayout>
+</ScrollView>

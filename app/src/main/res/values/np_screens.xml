@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design pass: text for the restyled Memory and Choice screens (owner: A) -->
+<resources>
+
+
+    <string name="np_search_memories">Search memories</string>
+    <string name="np_notes_empty">Blank.\nLike opening the fridge and forgetting why.</string>
+    <string name="np_choice_empty">No choices yet.\nTap Add choice.</string>
+    <string name="np_add_memory">+ Add memory</string>
+    <string name="np_add_choice">+ Add choice</string>
+    <string name="np_edit_memory">Edit memory</string>
+
+    <string name="np_label_title">Title</string>
+    <string name="np_label_memory">Memory</string>
+    <string name="np_label_reaction">Choose a reaction</string>
+    <string name="np_label_decide">Choice</string>
+    <string name="np_label_details">Details</string>
+    <string name="np_hint_memory_title">Memory title</string>
+    <string name="np_hint_memory_content">Write your memory...</string>
+    <string name="np_hint_decide">What do you need to decide?</string>
+    <string name="np_hint_details">Details (optional)</string>
+
+    <string name="np_floating_on">Floating words: ON</string>
+    <string name="np_floating_off">Floating words: OFF</string>
+    <string name="np_capsule_set">Set Time Capsule date</string>
+    <string name="np_capsule_clear">Remove Time Capsule</string>
+    <string name="np_save_memory">Save memory</string>
+    <string name="np_delete_memory">Delete memory</string>
+    <string name="np_save_choice">Save choice</string>
+    <string name="np_delete_choice">Delete choice</string>
+    <string name="np_not_today">Not Today</string>
+    <string name="np_cancel">Cancel</string>
+</resources>

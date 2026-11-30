@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page colours (switch with light / dark) -->
+    <attr name="np_bg" format="color" />
+    <attr name="np_surface" format="color" />
+    <attr name="np_raised" format="color" />
+    <attr name="np_divider" format="color" />
+    <attr name="np_primary" format="color" />
+    <attr name="np_onPrimary" format="color" />
+    <attr name="np_secondary" format="color" />
+    <attr name="np_onSecondary" format="color" />
+    <attr name="np_text" format="color" />
+    <attr name="np_muted" format="color" />
+    <attr name="np_error" format="color" />
+    <attr name="np_housing" format="color" />
+    <attr name="np_edge" format="color" />
+    <attr name="np_glitchA" format="color" />
+    <attr name="np_glitchB" format="color" />
+    <!-- LCD panel (same in light and dark) -->
+    <attr name="np_lcd" format="color" />
+    <attr name="np_lcdInk" format="color" />
+    <attr name="np_lcdDanger" format="color" />
+    <!-- Logo and wordmark -->
+    <attr name="np_logoOut" format="color" />
+    <attr name="np_logoBody" format="color" />
+    <attr name="np_logoScreen" format="color" />
+    <attr name="np_logoInk" format="color" />
+    <attr name="np_wmBlock" format="color" />
+    <!-- Personality -->
+    <attr name="np_displayFont" format="reference" />
+    <attr name="np_iconNotes" format="reference" />
+    <attr name="np_iconTasks" format="reference" />
+    <attr name="np_iconClock" format="reference" />
+    <!-- 0 = Green (square), 1 = Pink (pill + offset shadow), 2 = Blue (cut corners + bevel) -->
+    <attr name="np_shape" format="integer" />
+    <attr name="np_lowercase" format="boolean" />
+</resources>

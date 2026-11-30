@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/choice_editor_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/np_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top bar: back arrow + title (goBack is in BaseActivity) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back"
+                android:onClick="goBack"
+                android:src="@drawable/ic_back"
+                app:tint="?attr/np_text" />
+
+            <TextView
+                style="@style/NP.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/np_title_choice_editor" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/NP.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:labelFor="@id/choice_title"
+                android:text="@string/np_label_decide" />
+
+            <EditText
+                android:id="@+id/choice_title"
+                style="@style/NP.Input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="4dp"
+                android:hint="@string/np_hint_decide"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+            <TextView
+                style="@style/NP.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:labelFor="@id/choice_description"
+                android:text="@string/np_label_details" />
+
+            <EditText
+                android:id="@+id/choice_description"
+                style="@style/NP.Input"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginTop="4dp"
+                android:gravity="top|start"
+                android:hint="@string/np_hint_details"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:paddingTop="16dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/choice_save"
+                style="@style/NP.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="28dp"
+                android:text="@string/np_save_choice" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/choice_not_today"
+                style="@style/NP.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/np_not_today" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/choice_cancel"
+                style="@style/NP.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/np_cancel" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/choice_delete"
+                style="@style/NP.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/np_delete_choice" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

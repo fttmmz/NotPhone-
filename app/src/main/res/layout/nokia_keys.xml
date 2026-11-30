@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hardware row: left soft key, nav key, right soft key.
+     Soft keys are blank like a real Nokia; their labels sit on the LCD above. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:layout_marginTop="12dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/softLeft"
+        android:layout_width="96dp"
+        android:layout_height="48dp"
+        android:stateListAnimator="@null" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/nav"
+        android:layout_width="112dp"
+        android:layout_height="64dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/navUp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/scroll_up"
+            android:src="@drawable/ic_up"
+            app:tint="?attr/np_text" />
+
+        <ImageButton
+            android:id="@+id/navDown"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/scroll_down"
+            android:src="@drawable/ic_down"
+            app:tint="?attr/np_text" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/softRight"
+        android:layout_width="96dp"
+        android:layout_height="48dp"
+        android:stateListAnimator="@null" />
+</LinearLayout>
