@@ -73,4 +73,12 @@
     <string name="system_woke_up">Woke up %1$s.</string>
     <string name="system_ticker_value">Nothing planned.</string>
     <string name="system_ticker_next">That\'s allowed.</string>
+    <string name="system_secret_subject">Subject</string>
+    <string name="system_secret_mood">Mood</string>
+    <string name="system_secret_chaos">Chaos tolerance</string>
+    <string name="system_secret_notes">Notes written</string>
+    <string name="system_secret_postponed">Tasks postponed</string>
+    <string name="system_secret_verdict">Verdict</string>
+    <string name="system_secret_forget">Forget me</string>
+    <string name="system_secret_forgot">Nothing here was saved. Probably.</string>
 </resources>
