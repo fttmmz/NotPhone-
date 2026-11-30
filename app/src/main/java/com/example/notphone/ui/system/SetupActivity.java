@@ -138,4 +138,6 @@ public class SetupActivity extends BaseActivity {
         reroll.setTextColor(on);
         reroll.setTypeface(Look.display(this));
     }
+    @Override
+    protected boolean autoSkin() { return false; }
 }

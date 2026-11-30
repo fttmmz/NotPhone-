@@ -11,6 +11,8 @@ import android.widget.CheckBox;
 import android.widget.TextView;
 import com.example.notphone.R;
 import com.example.notphone.data.ChoiceEntity;
+import com.example.notphone.ui.system.Look;
+
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
@@ -24,6 +26,8 @@ public class ChoiceAdapter extends ArrayAdapter<ChoiceEntity> {
         Holder h;
         if (row == null) {
             row = LayoutInflater.from(getContext()).inflate(R.layout.item_choice, parent, false);
+            Look.skin(row);      // styles the "Not Today" button
+
             h = new Holder();
             h.title = row.findViewById(R.id.choice_row_title); h.detail = row.findViewById(R.id.choice_row_detail);
             h.check = row.findViewById(R.id.choice_check); h.postpone = row.findViewById(R.id.choice_postpone);

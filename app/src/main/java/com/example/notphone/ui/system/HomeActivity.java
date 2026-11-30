@@ -125,9 +125,12 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void buildAppList() {
-        apps.add(new AppEntry(getString(R.string.system_app_memory), Look.res(this, R.attr.np_iconNotes), com.example.notphone.ui.memory.NotesActivity.class));
-        apps.add(new AppEntry(getString(R.string.system_app_choice), Look.res(this, R.attr.np_iconTasks), com.example.notphone.ui.choice.TaskListActivity.class));
-        apps.add(new AppEntry(getString(R.string.system_app_time),   Look.res(this, R.attr.np_iconClock), com.example.notphone.ui.time.CalendarActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_memory), Look.res(this, R.attr.np_iconNotes),
+                com.example.notphone.ui.memory.NotesActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_choice), Look.res(this, R.attr.np_iconTasks),
+                com.example.notphone.ui.choice.TaskListActivity.class));
+        apps.add(new AppEntry(getString(R.string.system_app_time), Look.res(this, R.attr.np_iconClock),
+                com.example.notphone.ui.time.CalendarActivity.class));
     }
 
     private void setUpGrid() {
@@ -496,5 +499,7 @@ public class HomeActivity extends BaseActivity {
             next.setText("Next: " + upcoming.title);
         }
     }
+    @Override
+    protected boolean autoSkin() { return false; }
 
 }

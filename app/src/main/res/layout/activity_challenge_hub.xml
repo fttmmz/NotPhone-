@@ -1,9 +1,278 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/challenge_root" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/challenge_hub_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_title" android:textSize="18sp" android:padding="8dp"/>
-<Button android:id="@+id/challenge_hub_clock" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_clock"/>
-<Button android:id="@+id/challenge_hub_roulette" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_roulette"/>
-<Button android:id="@+id/challenge_hub_proof" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_proof"/>
-<Button android:id="@+id/challenge_hub_guilt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_guilt"/>
-<Button android:id="@+id/challenge_hub_achievements" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_achievements"/>
-<Button android:id="@+id/challenge_hub_credits" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_credits"/>
-</LinearLayout></ScrollView>
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/challenge_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/np_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back"
+                android:onClick="goBack"
+                android:src="@drawable/ic_back"
+                app:tint="?attr/np_text" />
+
+            <TextView
+                android:id="@+id/challenge_hub_title"
+                style="@style/NP.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/challenge_hub_title" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/challenge_hub_clock"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="1"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_clock" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+        <LinearLayout
+            android:id="@+id/challenge_hub_roulette"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="2"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_roulette" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+        <LinearLayout
+            android:id="@+id/challenge_hub_proof"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="3"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_proof" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+        <LinearLayout
+            android:id="@+id/challenge_hub_guilt"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="4"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_guilt" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+        <LinearLayout
+            android:id="@+id/challenge_hub_achievements"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="5"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_achievements" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+        <LinearLayout
+            android:id="@+id/challenge_hub_credits"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                style="@style/NP.Label"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="6"
+                android:textColor="?attr/np_muted" />
+
+            <TextView
+                style="@style/NP.BodyStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/challenge_hub_credits" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="?attr/np_text" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/np_divider" />
+
+    </LinearLayout>
+</ScrollView>

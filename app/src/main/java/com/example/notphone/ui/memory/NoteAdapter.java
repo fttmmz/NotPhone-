@@ -8,6 +8,8 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import com.example.notphone.R;
 import com.example.notphone.data.MemoryEntity;
+import com.example.notphone.ui.system.Look;
+
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
@@ -19,6 +21,7 @@ public class NoteAdapter extends ArrayAdapter<MemoryEntity> {
         ViewHolder holder;
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_memory, parent, false);
+
             holder = new ViewHolder();
             holder.title = convertView.findViewById(R.id.memory_row_title);
             holder.subtitle = convertView.findViewById(R.id.memory_row_subtitle);

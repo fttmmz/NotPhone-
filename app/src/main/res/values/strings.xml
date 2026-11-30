@@ -9,11 +9,9 @@
     <string name="system_error_no_name">A phone with no owner? Bold. Type a name.</string>
     <string name="system_greeting">Hello, %1$s</string>
     <string name="system_mood_label">Mood: %1$s</string>
-    <string name="system_app_memory">MEMORY</string>
-    <string name="system_app_choice">CHOICE</string>
-    <string name="system_app_time">TIME</string>
+
     <string name="system_coming_soon">Not built yet</string>
-    <string name="system_nokia_menu">1  MEMORY\n2  CHOICE\n3  TIME</string>
+    <string name="system_nokia_menu">1  NotNotes\n2  NotTasks\n3  NotClock</string>
     <string name="system_key_empty">Key %1$d: nothing here. Very Nokia.</string>
     <string name="system_key_symbol">That key is only for decoration.</string>
     <string name="system_channel_name">NotPhone messages</string>
@@ -81,4 +79,13 @@
     <string name="system_secret_verdict">Verdict</string>
     <string name="system_secret_forget">Forget me</string>
     <string name="system_secret_forgot">Nothing here was saved. Probably.</string>
+    <string name="system_app_memory">NotNotes</string>
+    <string name="system_app_choice">NotTasks</string>
+    <string name="system_app_time">NotClock</string>
+    <string name="np_title_memory">NotNotes</string>
+    <string name="np_title_memory_editor">NotNotes editor</string>
+    <string name="np_title_choice">NotTasks</string>
+    <string name="np_title_choice_editor">NotTasks editor</string>
+    <string name="NotNokia">NotNokia</string>
+    <string name="NotAndroid">NotAndroid</string>
 </resources>

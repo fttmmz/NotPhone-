@@ -1,9 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-        <CheckBox android:id="@+id/choice_check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:focusable="false" android:focusableInTouchMode="false" />
-        <TextView android:id="@+id/choice_row_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="17sp" android:textStyle="bold" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="16dp">
+
+    <CheckBox
+        android:id="@+id/choice_check"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        app:buttonTint="?attr/np_secondary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/choice_row_title"
+            style="@style/NP.BodyStrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/choice_row_detail"
+            style="@style/NP.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/np_muted" />
     </LinearLayout>
-    <TextView android:id="@+id/choice_row_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="3dp" />
-    <Button android:id="@+id/choice_postpone" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false" android:text="Not Today" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/choice_postpone"
+        style="@style/NP.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:focusable="false"
+        android:minWidth="0dp"
+        android:minHeight="40dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="@string/np_not_today"
+        android:textSize="14sp" />
 </LinearLayout>

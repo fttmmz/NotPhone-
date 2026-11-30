@@ -12,6 +12,8 @@ import androidx.fragment.app.Fragment;
 import com.example.notphone.R;
 import com.example.notphone.data.MemoryEntity;
 import com.example.notphone.data.NotPhoneRepository;
+import com.example.notphone.ui.system.Look;
+
 import java.text.DateFormat;
 import java.util.Date;
 
@@ -20,7 +22,10 @@ public class MemoryDetailFragment extends Fragment {
     public static MemoryDetailFragment newInstance(long id) { MemoryDetailFragment f = new MemoryDetailFragment(); Bundle b = new Bundle(); b.putLong(ARG_ID, id); f.setArguments(b); return f; }
     public long getMemoryId() { return getArguments() == null ? 0 : getArguments().getLong(ARG_ID); }
 
-    @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) { return inflater.inflate(R.layout.fragment_memory_detail, container, false); }
+    @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state)
+    { View v = inflater.inflate(R.layout.fragment_memory_detail, container, false);
+        Look.skin(v);
+        return v;}
 
     /** Reload every time we come back (e.g. after editing), so the pane never shows old text. */
     @Override public void onResume() { super.onResume(); bind(); }

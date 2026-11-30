@@ -2,12 +2,22 @@ package com.example.notphone.ui.system;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.SearchView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -206,5 +216,53 @@ public final class Look {
     public static void setEnabled(View v, boolean on) {
         v.setEnabled(on);
         v.setAlpha(on ? 1f : 0.38f);
+    }
+    // ----- Auto-skin: restyle a whole screen in one call -----
+
+    /** Walks a view tree and gives every standard widget the current theme's look. */
+    public static void skin(View v) {
+        if (v == null) return;
+        if (v instanceof Spinner || v instanceof SearchView) return;   // leave these as they are
+        Context c = v.getContext();
+
+        if (v instanceof Button && !(v instanceof CompoundButton)) {   // CompoundButton = checkbox, toggle
+            Button b = (Button) v;
+            String name = idName(b);
+            if (name.contains("save") || name.contains("add") || name.contains("accept")
+                    || name.contains("spin") || name.contains("take")
+                    || name.contains("submit") || name.contains("alarm")) {
+                primary(b);                                            // the main action
+            } else {
+                raised(b);                                             // everything else
+            }
+            if (name.contains("delete") || name.contains("logout")) b.setTextColor(color(c, R.attr.np_error));
+            b.setAllCaps(false);
+            b.setStateListAnimator(null);
+        } else if (v instanceof EditText) {
+            EditText e = (EditText) v;
+            input(e);
+            int side = (int) dp(c, 16);
+            int top = (int) dp(c, 12);
+            e.setPadding(side, top, side, top);
+        } else if (v instanceof TextView) {
+            TextView tv = (TextView) v;
+            float titleSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 22,
+                    c.getResources().getDisplayMetrics());
+            if (tv.getTextSize() >= titleSize) tv.setTypeface(display(c));   // big text = a title
+        }
+
+        if (v instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) v;
+            for (int i = 0; i < group.getChildCount(); i++) skin(group.getChildAt(i));
+        }
+    }
+
+    private static String idName(View v) {
+        if (v.getId() == View.NO_ID) return "";
+        try {
+            return v.getResources().getResourceEntryName(v.getId());
+        } catch (Resources.NotFoundException e) {
+            return "";
+        }
     }
 }

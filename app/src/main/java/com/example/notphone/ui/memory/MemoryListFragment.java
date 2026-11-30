@@ -18,6 +18,7 @@ import androidx.fragment.app.Fragment;
 import com.example.notphone.R;
 import com.example.notphone.data.MemoryEntity;
 import com.example.notphone.data.NotPhoneRepository;
+import com.example.notphone.ui.system.Look;
 
 public class MemoryListFragment extends Fragment {
     /** The hosting activity implements this (fragment -> activity callback). */
@@ -36,6 +37,7 @@ public class MemoryListFragment extends Fragment {
 
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) {
         View view = inflater.inflate(R.layout.fragment_memory_list, container, false);
+        Look.skin(view);
         repository = new NotPhoneRepository(requireContext());
         ListView list = view.findViewById(R.id.memory_list);
         adapter = new NoteAdapter(requireContext(), repository.getMemories());

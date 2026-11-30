@@ -105,4 +105,6 @@ public class HiddenActivity extends BaseActivity {
     private void glitchAll() {
         for (View row : rowViews) GlitchManager.glitch(row);
     }
+    @Override
+    protected boolean autoSkin() { return false; }
 }

@@ -1,5 +1,5 @@
 <resources>
-  <string name="challenge_hub_title">TIME • Challenges</string>
+  <string name="challenge_hub_title">NotClock• Challenges</string>
   <string name="challenge_hub_clock">Clock and alarm</string>
   <string name="challenge_hub_roulette">Task roulette</string>
   <string name="challenge_hub_proof">Photo proof</string>
