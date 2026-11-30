@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -38,6 +39,28 @@
                 <data android:scheme="notphone" android:host="hidden" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.time.CalendarActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.time.EventEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.ChallengeHubActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.ClockActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.AlarmChallengeActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.RouletteActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.ProofActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.AchievementsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.challenge.CreditsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    <activity android:name=".ui.memory.NotesActivity" android:exported="false" />
+<activity android:name=".ui.memory.MemoryEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+<activity android:name=".ui.memory.MemoryShareReceiverActivity" android:exported="true" android:label="Save to NotPhone Memory">
+    <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+    </intent-filter>
+</activity>
+<activity android:name=".ui.choice.TaskListActivity" android:exported="false" />
+<activity android:name=".ui.choice.ChoiceEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.choice.PrepTasksActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" />
+    
     </application>
 
 </manifest>

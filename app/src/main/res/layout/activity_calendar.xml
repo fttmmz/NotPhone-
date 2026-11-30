@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/time_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/time_heading" android:textSize="24sp" android:textStyle="bold"/>
+<TextView android:id="@+id/time_countdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="4dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<Button android:id="@+id/time_previous" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_prev"/>
+<TextView android:id="@+id/time_month" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:textStyle="bold"/>
+<Button android:id="@+id/time_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_next"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Sun"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Mon"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Tue"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Wed"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Thu"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Fri"/>
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="Sat"/>
+</LinearLayout>
+<GridView android:id="@+id/time_grid" android:layout_width="match_parent" android:layout_height="216dp" android:numColumns="7" android:stretchMode="columnWidth" android:verticalSpacing="0dp"/>
+<TextView android:id="@+id/time_selected" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:paddingTop="8dp"/>
+<Button android:id="@+id/challenge_open" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_open"/>
+<Button android:id="@+id/time_add" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/time_add"/>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ListView android:id="@+id/time_events" android:layout_width="match_parent" android:layout_height="match_parent"/>
+<TextView android:id="@+id/time_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="@string/time_empty"/>
+</FrameLayout>
+</LinearLayout>

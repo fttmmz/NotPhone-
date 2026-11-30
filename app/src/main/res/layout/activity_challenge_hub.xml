@@ -1,0 +1,9 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/challenge_root" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/challenge_hub_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_title" android:textSize="18sp" android:padding="8dp"/>
+<Button android:id="@+id/challenge_hub_clock" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_clock"/>
+<Button android:id="@+id/challenge_hub_roulette" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_roulette"/>
+<Button android:id="@+id/challenge_hub_proof" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_proof"/>
+<Button android:id="@+id/challenge_hub_guilt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_guilt"/>
+<Button android:id="@+id/challenge_hub_achievements" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_achievements"/>
+<Button android:id="@+id/challenge_hub_credits" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/challenge_hub_credits"/>
+</LinearLayout></ScrollView>
